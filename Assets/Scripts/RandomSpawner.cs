@@ -4,22 +4,25 @@ using System;
 
 public class RandomSpawner : MonoBehaviour
 {
-    public List<GameObject> buttonPosition; // position for button
+    [SerializeField]
+    private List<Vector3> buttonPosition; // position for button
     public List<GameObject> button; //actual button
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        for (int i = 0; i < button.Count; i++)
+        {
+            buttonPosition.Add(button[i].transform.position);
+        }
         if (buttonPosition.Count == 0 || button.Count == 0)
         {
             Debug.LogWarning("buttonPosition or button is not assigned in the inspector.");
         }
-        for (int i = 0; i < buttonPosition.Count; i++)
+        for (int i = 0; i < button.Count; i++)
         {
-            int buttonnumber = UnityEngine.Random.Range(0, button.Count);
             int buttonPositionnumber = UnityEngine.Random.Range(0, buttonPosition.Count);
-            button[buttonnumber].transform.position = buttonPosition[buttonPositionnumber].transform.position;
+            button[i].transform.position = buttonPosition[buttonPositionnumber];
             buttonPosition.RemoveAt(buttonPositionnumber);
-            button.RemoveAt(buttonnumber);
         }
     }
 
