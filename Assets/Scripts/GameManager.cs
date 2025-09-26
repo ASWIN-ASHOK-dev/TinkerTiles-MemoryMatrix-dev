@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     private bool isGameOver = false;
 
     [SerializeField]
+    private GameObject gameOverPanel;
+    [SerializeField]
     private TextMeshProUGUI timerText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,6 +29,8 @@ public class GameManager : MonoBehaviour
         {
             timer = 0f;
             isGameOver = true;
+            gameOverPanel.SetActive(true);
+            Debug.Log("Game Over");
         }
         timerText.text = "Time: " + Mathf.Ceil(timer).ToString();
     }
@@ -41,8 +45,8 @@ public class GameManager : MonoBehaviour
             if (Index_firstcard + 100 == Index_secondcard || Index_firstcard == Index_secondcard + 100)
             {
                 Debug.Log("Match");
-                Destroy(GameObject.Find(Index_firstcard.ToString()),0.5f);
-                Destroy(GameObject.Find(Index_secondcard.ToString()),0.5f);
+                Destroy(GameObject.Find(Index_firstcard.ToString()),0.3f);
+                Destroy(GameObject.Find(Index_secondcard.ToString()),0.3f);
                 if (Index_firstcard > 100)
                 {
                     Index_firstcard -= 100;
