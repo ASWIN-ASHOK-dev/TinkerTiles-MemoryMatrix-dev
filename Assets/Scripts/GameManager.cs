@@ -2,6 +2,7 @@ using System;
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,15 +15,21 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private GameObject gameOverPanel;
+     [SerializeField]
+    private GameObject Winpanel;
     [SerializeField]
     private TextMeshProUGUI timerText;
+
+    private List<GameObject> cards;
+    private bool iscompleted;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-            timer = timeLimit;
+        timer = timeLimit;
+        cards = gameObject.GetComponent<RandomSpawner>().button;
     }
     void Update()
-    {  
+    {
         if (isGameOver) return;
         timer -= Time.deltaTime;
         if (timer <= 0f)
@@ -33,20 +40,13 @@ public class GameManager : MonoBehaviour
             Debug.Log("Game Over");
         }
         timerText.text = "Time: " + Mathf.Ceil(timer).ToString();
-    }
-
-    public void SetIndex(int index)
-    {
-        if (isGameOver) return;
-        Index_firstcard = Index_secondcard;
-        Index_secondcard = index;
         if (Index_firstcard != 0 && Index_secondcard != 0)
         {
             if (Index_firstcard + 100 == Index_secondcard || Index_firstcard == Index_secondcard + 100)
             {
                 Debug.Log("Match");
-                Destroy(GameObject.Find(Index_firstcard.ToString()),0.3f);
-                Destroy(GameObject.Find(Index_secondcard.ToString()),0.3f);
+                Destroy(GameObject.Find(Index_firstcard.ToString()), 0.2f);
+                Destroy(GameObject.Find(Index_secondcard.ToString()), 0.2f);
                 if (Index_firstcard > 100)
                 {
                     Index_firstcard -= 100;
@@ -59,10 +59,38 @@ public class GameManager : MonoBehaviour
             else
             {
                 Debug.Log("Not Match");
-                Index_firstcard = 0;
-                Index_secondcard = 0;
             }
+            Index_firstcard = 0;
+            Index_secondcard = 0;
 
         }
-   }
+    }
+    void LateUpdate()
+    {
+        if (!isGameOver)
+        {
+            iscompleted = true;
+            foreach (GameObject item in cards)
+            {
+                if (item != null)
+                {
+                    iscompleted = false;
+                    break;
+                }
+            }
+            if (iscompleted)
+            {
+                isGameOver = true;
+                Winpanel.SetActive(true);
+                Debug.Log("You Win");
+            }
+        }
+    }
+
+    public void SetIndex(int index)
+    {
+        Index_firstcard = Index_secondcard;
+        Index_secondcard = index;
+        
+    }
 }
