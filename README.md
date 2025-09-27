@@ -2,6 +2,8 @@
 
 **TinkerTiles: Memory Matrix** is a fast-paced, browser-based memory puzzle game built with **Unity** and deployed via **WebGL**. This project showcases rapid prototyping, modular code architecture, and efficient game design—all developed within a tight timeline.
 
+**Note:-Optimised for pc use**
+
 ---
 
 ## 🎮 Demo
